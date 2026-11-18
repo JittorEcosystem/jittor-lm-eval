@@ -14,7 +14,7 @@
   ],
   "cases": [
     {
-      "id": "overview",
+      "id": "lm-eval-overview",
       "example": "examples/lm-eval-overview.ipynb",
       "title": {
         "zh": "评测总览",
@@ -46,6 +46,60 @@
       "title": {
         "zh": "TransformerLens 集成",
         "en": "TransformerLens integration"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "visualize-wandb",
+      "example": "examples/visualize-wandb.ipynb",
+      "title": {
+        "zh": "WandB 可视化",
+        "en": "WandB visualisation"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "visualize-zeno",
+      "example": "examples/visualize-zeno.ipynb",
+      "title": {
+        "zh": "Zeno 可视化",
+        "en": "Zeno visualisation"
       },
       "official_paths": [],
       "backends": {
