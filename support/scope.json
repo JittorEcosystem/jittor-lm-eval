@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "lm_eval through Jittor and jittor-compat",
+  "in_scope": [
+    "the pinned lm_eval checkout (d6de81643928d653435c431bae19945d41d32520)",
+    "A public benchmark suite is the only hard evidence that accuracy did not regress, and the most convincing material against torch_npu",
+    "the declared support boundary and validation state"
+  ],
+  "out_of_scope": [
+    "modifying the upstream checkout",
+    "device support claims without a recorded run",
+    "ROCm"
+  ]
+}
