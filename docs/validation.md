@@ -19,7 +19,7 @@
 | AMD / ROCm | 未验证 |
 | Ascend | 未验证 |
 
-<a id="overview"></a>
+<a id="lm-eval-overview"></a>
 
 ## 评测总览
 
@@ -37,6 +37,32 @@
 ## TransformerLens 集成
 
 上游示例: [`examples/transformer-lens.py`](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/transformer-lens.py)
+
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="visualize-wandb"></a>
+
+## WandB 可视化
+
+上游示例: [`examples/visualize-wandb.ipynb`](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/visualize-wandb.ipynb)
+
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="visualize-zeno"></a>
+
+## Zeno 可视化
+
+上游示例: [`examples/visualize-zeno.ipynb`](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/visualize-zeno.ipynb)
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |

@@ -6,5 +6,13 @@
   "examples/transformer-lens.py": {
     "zh": "TransformerLens 集成",
     "en": "TransformerLens integration"
+  },
+  "examples/visualize-wandb.ipynb": {
+    "zh": "WandB 可视化",
+    "en": "WandB visualisation"
+  },
+  "examples/visualize-zeno.ipynb": {
+    "zh": "Zeno 可视化",
+    "en": "Zeno visualisation"
   }
 }
