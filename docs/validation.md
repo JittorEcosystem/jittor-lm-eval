@@ -15,9 +15,13 @@
 | 设备 | 结果 |
 | --- | --- |
 | CPU | 未验证 |
-| NVIDIA / CUDA | 未验证 |
+| NVIDIA / CUDA | 已验证 |
 | AMD / ROCm | 未验证 |
 | Ascend | 未验证 |
+
+**官方套件 / NVIDIA / CUDA**
+
+- `registry`：采集 51、通过 51、失败 0、跳过 0；硬件 NVIDIA GeForce RTX 4090；commit `d6de81643928`
 
 <a id="lm-eval-overview"></a>
 
