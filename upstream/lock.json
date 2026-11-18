@@ -5,5 +5,9 @@
   "version": "v0.4.13",
   "commit": "d6de81643928d653435c431bae19945d41d32520",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "examples/lm-eval-overview.ipynb": "file",
+    "examples/transformer-lens.py": "file"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

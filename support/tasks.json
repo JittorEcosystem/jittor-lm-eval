@@ -1,6 +1,10 @@
 {
-  "examples/registry.py": {
-    "zh": "任务注册表与命令行",
-    "en": "Task registry and the CLI"
+  "examples/lm-eval-overview.ipynb": {
+    "zh": "评测总览",
+    "en": "Evaluation overview"
+  },
+  "examples/transformer-lens.py": {
+    "zh": "TransformerLens 集成",
+    "en": "TransformerLens integration"
   }
 }

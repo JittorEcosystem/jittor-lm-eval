@@ -4,19 +4,48 @@
   "in_scope": [
     "the pinned lm_eval checkout (d6de81643928d653435c431bae19945d41d32520)",
     "A public benchmark suite is the only hard evidence that accuracy did not regress, and the most convincing material against torch_npu",
+    "the official upstream examples at that commit",
     "the declared support boundary and validation state"
   ],
   "out_of_scope": [
-    "modifying the upstream checkout",
+    "modifying or copying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
   ],
   "cases": [
     {
-      "id": "registry",
+      "id": "overview",
+      "example": "examples/lm-eval-overview.ipynb",
       "title": {
-        "zh": "任务注册表与命令行",
-        "en": "Task registry and the CLI"
+        "zh": "评测总览",
+        "en": "Evaluation overview"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "transformer-lens",
+      "example": "examples/transformer-lens.py",
+      "title": {
+        "zh": "TransformerLens 集成",
+        "en": "TransformerLens integration"
       },
       "official_paths": [],
       "backends": {

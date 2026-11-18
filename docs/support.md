@@ -7,4 +7,5 @@
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [单测](testing.md) | 已验证 | 未验证 | 未验证 | 未验证 |
-| [任务注册表与命令行](../examples/registry.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [评测总览](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/lm-eval-overview.ipynb) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [TransformerLens 集成](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/transformer-lens.py) | 未验证 | 未验证 | 不适用 | 未验证 |
