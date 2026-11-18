@@ -27,10 +27,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 
 <a id="transformer-lens"></a>
 
@@ -40,10 +40,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 
 <a id="visualize-wandb"></a>
 
@@ -53,10 +53,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 
 <a id="visualize-zeno"></a>
 
@@ -66,7 +66,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
