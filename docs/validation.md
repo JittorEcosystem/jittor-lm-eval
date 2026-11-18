@@ -17,11 +17,15 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 已验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 未验证 |
+| Ascend | 已验证 |
 
 **官方套件 / NVIDIA / CUDA**
 
 - `registry`：采集 51、通过 51、失败 0、跳过 0；硬件 NVIDIA GeForce RTX 4090；commit `d6de81643928`
+
+**官方套件 / Ascend**
+
+- `registry`：采集 51、通过 51、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
 
 <a id="lm-eval-overview"></a>
 
