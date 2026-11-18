@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package": "lm_eval",
+  "repository": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "version": "v0.4.13",
+  "commit": "d6de81643928d653435c431bae19945d41d32520",
+  "snapshot": false,
+  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+}
