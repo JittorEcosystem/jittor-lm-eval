@@ -27,10 +27,10 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 
 <a id="transformer-lens"></a>
 
@@ -40,10 +40,10 @@ Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 
 <a id="visualize-wandb"></a>
 
@@ -53,10 +53,10 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 
 <a id="visualize-zeno"></a>
 
@@ -66,7 +66,7 @@ Upstream example: [`examples/visualize-zeno.ipynb`](https://github.com/EleutherA
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
