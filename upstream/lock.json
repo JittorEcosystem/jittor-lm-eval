@@ -4,10 +4,30 @@
   "repository": "https://github.com/EleutherAI/lm-evaluation-harness",
   "version": "v0.4.13",
   "commit": "d6de81643928d653435c431bae19945d41d32520",
-  "snapshot": false,
+  "snapshot": "selected-tests",
   "examples": {
     "examples/lm-eval-overview.ipynb": "file",
     "examples/transformer-lens.py": "file"
   },
-  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
+  "files": {
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/conftest.py": "d80c126fd41d1361efaa4a9528046d8858a556e579890163f324cab6b2f437bf",
+    "tests/test_evaluator.py": "c1f6c4cf3f0b5246f796ce8ab4ee5a339e2ed73b47cd7d3c5e5f05c091ed090a",
+    "tests/test_registry.py": "e8d13c834c64ff5e06b8537712f6636f4b071e06eaeffb1f07c946735f76643c"
+  },
+  "snapshot_root": "upstream/snapshot",
+  "license": {
+    "path": "LICENSE",
+    "source": "LICENSE.md",
+    "sha256": "a806e42547620dffbc2ec0333322c8b3523b4af11e059be14ef81aa5b1ae021f"
+  },
+  "test_suites": {
+    "smoke": [
+      "tests/test_evaluator.py"
+    ],
+    "registry": [
+      "tests/test_registry.py"
+    ]
+  }
 }
