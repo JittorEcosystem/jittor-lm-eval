@@ -1,6 +1,6 @@
 # Quickstart
 
-1. Install Jittor `2.0.2` (`8fc18f076ab0066c0e9bf980a43b5c397eb1d413`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
+1. Install Jittor `2.0.2` (`ed06923262e8e04f83401c501e06401f96c67b29`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
 2. Check out upstream `https://github.com/EleutherAI/lm-evaluation-harness` at the pinned commit `d6de81643928d653435c431bae19945d41d32520`;
 3. Confirm the integration with `python examples/minimal.py`, then run the official
    examples inside that checkout as their own documentation says (task list and entry
