@@ -17,7 +17,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Verified |
 | AMD / ROCm | Unverified |
-| Ascend | Verified |
+| Ascend | Partially verified |
 
 **Official suites / NVIDIA / CUDA**
 
@@ -27,6 +27,8 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 **Official suites / Ascend**
 
 - `registry`: 51 collected, 51 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
+- `evaluator`: 4 collected, 1 passed, 3 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
+  failing nodes: upstream.snapshot.tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]
 
 <a id="lm-eval-overview"></a>
 
@@ -36,10 +38,10 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
-| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
 <a id="transformer-lens"></a>
 
@@ -49,10 +51,10 @@ Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
-| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
 <a id="visualize-wandb"></a>
 
@@ -62,10 +64,10 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
-| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
 <a id="visualize-zeno"></a>
 
@@ -75,7 +77,7 @@ Upstream example: [`examples/visualize-zeno.ipynb`](https://github.com/EleutherA
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
-| NVIDIA / CUDA | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute |
+| Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |

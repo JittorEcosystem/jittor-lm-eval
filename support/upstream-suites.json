@@ -7,6 +7,13 @@
     ],
     "registry": [
       "tests/test_registry.py"
+    ],
+    "evaluator": [
+      "tests/test_evaluator.py"
     ]
+  },
+  "selection_note": {
+    "zh": "evaluator 是 4 个 14m golden 对比节点的有界选择；160m 用例单个需下载 650MB 权重并运行超过 10 分钟，不在 smoke 预算内",
+    "en": "the evaluator suite is a bounded selection of the four 14m golden-comparison nodes; each 160m node needs a 650 MB download and runs over 10 minutes, outside the smoke budget"
   }
 }

@@ -17,7 +17,7 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 已验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 已验证 |
+| Ascend | 部分验证 |
 
 **官方套件 / NVIDIA / CUDA**
 
@@ -27,6 +27,8 @@
 **官方套件 / Ascend**
 
 - `registry`：采集 51、通过 51、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
+- `evaluator`：采集 4、通过 1、失败 3、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
+  失败节点：upstream.snapshot.tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]
 
 <a id="lm-eval-overview"></a>
 
@@ -36,10 +38,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
-| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| NVIDIA / CUDA | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 
 <a id="transformer-lens"></a>
 
@@ -49,10 +51,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
-| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| NVIDIA / CUDA | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 
 <a id="visualize-wandb"></a>
 
@@ -62,10 +64,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
-| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| NVIDIA / CUDA | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 
 <a id="visualize-zeno"></a>
 
@@ -75,7 +77,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
-| NVIDIA / CUDA | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| NVIDIA / CUDA | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行 |
+| Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
