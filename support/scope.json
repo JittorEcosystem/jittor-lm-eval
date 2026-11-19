@@ -111,8 +111,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "旧的原生 PyTorch 对照运行在 W&B 离线模式下完成了 CLI 单元。最后一个单元将逗号分隔字符串传给 simple_evaluate，触发 KeyError。固定版本的 Python API 需要任务名列表。Jittor CUDA 复跑待验证。",
-            "en": "The previous native PyTorch control completed the CLI cell in W&B offline mode. The final cell passes a comma-separated string to simple_evaluate and raises KeyError. The pinned Python API expects a list of task names. Jittor CUDA rerun pending."
+            "zh": "在固定 Jittor 版本和 RTX 4090 上，Phi-2 的 CLI 离线 W&B 单元通过。修正任务名列表后，Python 全量评估完成 HellaSwag 与 MMLU abstract algebra 的 40,568 次评分，后端回退 0 次。随后 WandbLogger 构造因 project 参数报错。改用 init_args 后离线日志预检通过，全量复跑将在记录日志前保存结果。",
+            "en": "On the pinned Jittor version and an RTX 4090, the Phi-2 CLI cell completed with offline W&B. With task names supplied as a list, the full Python evaluation completed 40,568 HellaSwag and MMLU abstract algebra scoring requests with zero backend fallback. The subsequent WandbLogger constructor rejected project. The init_args offline logging preflight passed, and the full rerun persists the evaluation before logging."
           }
         },
         "rocm": {

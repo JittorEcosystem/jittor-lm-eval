@@ -68,7 +68,7 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | The previous native PyTorch control completed the CLI cell in W&B offline mode. The final cell passes a comma-separated string to simple_evaluate and raises KeyError. The pinned Python API expects a list of task names. Jittor CUDA rerun pending. |
+| NVIDIA / CUDA | Blocked | On the pinned Jittor version and an RTX 4090, the Phi-2 CLI cell completed with offline W&B. With task names supplied as a list, the full Python evaluation completed 40,568 HellaSwag and MMLU abstract algebra scoring requests with zero backend fallback. The subsequent WandbLogger constructor rejected project. The init_args offline logging preflight passed, and the full rerun persists the evaluation before logging. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the notebook reads online runs through wandb.Api() and needs a W&B account/API key, which this host does not have. |
 

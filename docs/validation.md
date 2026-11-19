@@ -68,7 +68,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 阻塞 | 旧的原生 PyTorch 对照运行在 W&B 离线模式下完成了 CLI 单元。最后一个单元将逗号分隔字符串传给 simple_evaluate，触发 KeyError。固定版本的 Python API 需要任务名列表。Jittor CUDA 复跑待验证。 |
+| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，Phi-2 的 CLI 离线 W&B 单元通过。修正任务名列表后，Python 全量评估完成 HellaSwag 与 MMLU abstract algebra 的 40,568 次评分，后端回退 0 次。随后 WandbLogger 构造因 project 参数报错。改用 init_args 后离线日志预检通过，全量复跑将在记录日志前保存结果。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。 |
 
