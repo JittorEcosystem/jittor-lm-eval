@@ -51,7 +51,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 未验证 | 此前登记的脚本由原生 PyTorch 执行。待在同一上游提交上启用 Jittor 兼容前端并复验 CUDA 推理。 |
+| NVIDIA / CUDA | 已验证 | 单张 RTX 4090 执行未修改的上游 TransformerLens 示例。Pythia-70m 完成 ARC-Easy 测试集全部 2,376 道题及 9,501 次候选答案评分。模型设备为 CUDA，准确率 38.97%，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:transformer-lens:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute |
 

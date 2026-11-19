@@ -328,6 +328,50 @@
       "exit_code": 0,
       "recorded_at": "2026-11-19T13:23:33.127115+00:00",
       "scope": "official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute"
+    },
+    "example:transformer-lens:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "d6de81643928d653435c431bae19945d41d32520",
+      "upstream_path": "examples/transformer-lens.py",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "193373",
+      "entry": "examples/transformer-lens.py",
+      "evaluation_task": "arc_easy",
+      "dataset": "allenai/ai2_arc/ARC-Easy/test",
+      "model": "EleutherAI/pythia-70m",
+      "evaluation_rows": 2376,
+      "loglikelihood_requests": 9501,
+      "model_device": "cuda:0",
+      "metrics": {
+        "name": "arc_easy",
+        "alias": "arc_easy",
+        "sample_len": 2376,
+        "acc,none": 0.3897306397306397,
+        "acc_stderr,none": 0.010007169391797056,
+        "acc_norm,none": 0.35984848484848486,
+        "acc_norm_stderr,none": 0.009848484848484836
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 432632320,
+      "log_sha256": "47827b2cd2553f0f51c1b3acef3574b2ee4a96cfb817fd4915f72793069cd267",
+      "scope": {
+        "zh": "单张 RTX 4090 执行未修改的上游 TransformerLens 示例。Pythia-70m 完成 ARC-Easy 测试集全部 2,376 道题及 9,501 次候选答案评分。模型设备为 CUDA，准确率 38.97%，后端回退 0 次。",
+        "en": "The unchanged upstream TransformerLens example ran Pythia-70m on one RTX 4090 and completed the full ARC-Easy test split. It evaluated 2,376 questions and 9,501 candidate answers. The model device was CUDA with 38.97% accuracy and zero backend fallback attempts."
+      }
     }
   }
 }
