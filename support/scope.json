@@ -30,10 +30,13 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "partial",
           "run_id": "lm-eval-overview:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/lm-eval-overview.ipynb"
+          "scope": {
+            "zh": "RTX 4090 的记录覆盖 BoolQ、CoLA、MMLU 地理、续写和函数提示五项评测。运行跳过 Colab 结果查看器以及引用未定义 doc / out_doc 的最后一个 process_docs 示例。",
+            "en": "The RTX 4090 run covered BoolQ, CoLA, MMLU geography, continuation and function-prompt evaluation. The run omitted the Colab results viewer and the final process_docs example, which references undefined doc and out_doc names."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -121,8 +124,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。",
-            "en": "Measured on Ascend 910B3: the notebook reads online runs through wandb.Api() and needs a W&B account/API key, which this host does not have."
+            "zh": "官方 notebook 调用 wandb.login()，完整在线流程需要 W&B 凭据。固定上游版本还会把最后一格传给 simple_evaluate 的逗号串作为单一任务名处理，CUDA 复现记录为 KeyError。",
+            "en": "The notebook calls wandb.login() and the online workflow requires W&B credentials. At the pinned upstream revision, simple_evaluate treats the final cell's comma-delimited string as a single task name. The CUDA reproduction records a KeyError."
           }
         }
       }
@@ -160,8 +163,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 需要 Zeno 账号与在线项目（zeno_client 上传/读取），本机无此凭据。",
-            "en": "Measured on Ascend 910B3: the notebook needs a Zeno account and an online project (zeno_client upload/read); this host has no such credentials."
+            "zh": "示例将评测设备写为 --device mps，Ascend 需要使用对应设备参数。后续上传需要 Zeno API 凭据和目标项目。",
+            "en": "The example sets --device mps for evaluation, so an Ascend run needs the corresponding device argument. The upload also requires Zeno API credentials and a destination project."
           }
         }
       }

@@ -29,7 +29,7 @@ class TestSupport(unittest.TestCase):
 
     def test_every_case_declares_every_backend(self):
         scope = load("support/scope.json")
-        allowed = {"unverified", "bounded_pass", "blocked", "not_applicable"}
+        allowed = {"unverified", "bounded_pass", "partial", "blocked", "not_applicable"}
         for case in scope["cases"]:
             self.assertEqual(set(case["backends"]), {"cpu", "cuda", "rocm", "ascend"}, case["id"])
             for device, claim in case["backends"].items():
