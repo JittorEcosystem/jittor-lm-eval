@@ -52,7 +52,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：官方示例 import transformer_lens.HookedTransformer；TransformerLens 4.x 已移除该类，2.16.1 又依赖旧版 transformers（访问 GPTNeoXConfig.rotary_pct，transformers 4.56 已移除）。该示例的依赖区间与 lm-eval 0.4.13 所需版本冲突，属上游版本问题。 |
+| NVIDIA / CUDA | 已验证 | official suite examples/transformer-lens.py |
+
+证据：`support/results.json` 的 `transformer-lens:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 

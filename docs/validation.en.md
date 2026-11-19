@@ -52,7 +52,9 @@ Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example imports transformer_lens.HookedTransformer; TransformerLens 4.x removed that class, and 2.16.1 needs an older transformers (it reads GPTNeoXConfig.rotary_pct, removed in 4.56). The example's dependency range conflicts with the transformers version lm-eval 0.4.13 runs on; this is an upstream version issue. |
+| NVIDIA / CUDA | Verified | official suite examples/transformer-lens.py |
+
+Evidence: `transformer-lens:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
