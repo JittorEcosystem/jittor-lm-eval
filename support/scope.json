@@ -30,11 +30,10 @@
           }
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测：概览 notebook 以 EleutherAI/pythia-2.8b 运行 MMLU 演示任务，并包含 Colab 专用单元（google.colab.files）；本环境未下载该权重，未执行。",
-            "en": "Measured on an RTX 4090: the overview notebook evaluates EleutherAI/pythia-2.8b on the MMLU demo tasks and includes Colab-only cells (google.colab.files); the weights were not downloaded here, so it was not run."
-          }
+          "status": "bounded_pass",
+          "run_id": "lm-eval-overview:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/lm-eval-overview.ipynb"
         },
         "rocm": {
           "status": "not_applicable",
