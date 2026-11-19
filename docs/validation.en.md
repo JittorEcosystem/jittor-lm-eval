@@ -68,7 +68,7 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example starts with wandb.login(), which needs a Weights & Biases account and network access, then evaluates phi-2 (trust_remote_code) on hellaswag/mmlu. No credentials are available offline, so it was not run. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 (WANDB_MODE=offline): the CLI cell exits 0 (phi-2 trust_remote_code, hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6, limit 10, logged to W&B offline). The final cell passes a comma string to the Python API, `lm_eval.simple_evaluate(tasks="hellaswag,mmlu_abstract_algebra")`; lm_eval 0.4.13 accepts only a task-name list and raises KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name. Comma splitting exists only in the CLI, so the notebook cannot finish unmodified at this pin (notebook/API version drift); it is not counted as verified. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
