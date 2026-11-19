@@ -5,7 +5,43 @@
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {},
+  "official_runs": {
+    "transformer-lens:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/transformer-lens.py",
+      "suites": {
+        "examples/transformer-lens.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "transformer-lens.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "examples/transformer-lens.py::run"
+      ],
+      "upstream_commit": "d6de81643928d653435c431bae19945d41d32520",
+      "upstream_version": "v0.4.13",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "lm-eval": "0.4.13",
+        "transformers": "4.46.3",
+        "transformer_lens": "2.16.1",
+        "huggingface_hub": "0.34.0"
+      },
+      "recorded_at": "2026-11-19T05:29:47.316641+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes; the example needs transformers 4.46 + transformer_lens 2.16 (its own dependency range)"
+    }
+  },
   "suites": {
     "registry:cuda": {
       "schema_version": 1,

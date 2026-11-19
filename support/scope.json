@@ -69,11 +69,10 @@
           }
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测：官方示例 import transformer_lens.HookedTransformer；TransformerLens 4.x 已移除该类，2.16.1 又依赖旧版 transformers（访问 GPTNeoXConfig.rotary_pct，transformers 4.56 已移除）。该示例的依赖区间与 lm-eval 0.4.13 所需版本冲突，属上游版本问题。",
-            "en": "Measured on an RTX 4090: the example imports transformer_lens.HookedTransformer; TransformerLens 4.x removed that class, and 2.16.1 needs an older transformers (it reads GPTNeoXConfig.rotary_pct, removed in 4.56). The example's dependency range conflicts with the transformers version lm-eval 0.4.13 runs on; this is an upstream version issue."
-          }
+          "status": "bounded_pass",
+          "run_id": "transformer-lens:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite examples/transformer-lens.py"
         },
         "rocm": {
           "status": "not_applicable",
