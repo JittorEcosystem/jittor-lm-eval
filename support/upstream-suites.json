@@ -3,16 +3,13 @@
   "interpretation": "Selected official suites from the pinned snapshot. A run is not a support declaration until its evidence is imported with support_matrix.py --record.",
   "suites": {
     "smoke": [
-      "tests/test_registry.py"
+      "tests/test_evaluator.py"
     ],
     "registry": [
       "tests/test_registry.py"
     ],
     "evaluator": [
-      "tests/test_evaluator.py::test_printed_results[['ai2_arc']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
-      "tests/test_evaluator.py::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
-      "tests/test_evaluator.py::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
-      "tests/test_evaluator.py::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]"
+      "tests/test_evaluator.py"
     ]
   },
   "selection_note": {
