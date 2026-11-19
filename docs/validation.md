@@ -38,9 +38,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 已验证 | official suite examples/lm-eval-overview.ipynb |
-
-证据：`support/results.json` 的 `lm-eval-overview:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 此前登记的 notebook 评估单元启动了原生 PyTorch 子进程。待同时验证 Jittor 兼容前端在 notebook 与评估子进程中的归属及 CUDA 推理。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 的每个评测单元都硬编码 EleutherAI/pythia-2.8b（约 5.6 GB）并通过 !pip/!lm_eval 调用 Colab 与 accelerate，最后还有 google.colab.files 单元；本机未下载该 checkpoint，且这些外部单元无法执行。 |
 
@@ -53,9 +51,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 已验证 | official suite examples/transformer-lens.py |
-
-证据：`support/results.json` 的 `transformer-lens:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 此前登记的脚本由原生 PyTorch 执行。待在同一上游提交上启用 Jittor 兼容前端并复验 CUDA 推理。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute |
 
@@ -70,7 +66,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks="hellaswag,mmlu_abstract_algebra")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。 |
+| NVIDIA / CUDA | 阻塞 | 旧的原生 PyTorch 对照运行在 W&B 离线模式下完成了 CLI 单元。最后一个单元将逗号分隔字符串传给 simple_evaluate，触发 KeyError。固定版本的 Python API 需要任务名列表。Jittor CUDA 复跑待验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。 |
 

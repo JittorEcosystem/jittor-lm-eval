@@ -30,10 +30,11 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "lm-eval-overview:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/lm-eval-overview.ipynb"
+          "status": "unverified",
+          "scope": {
+            "zh": "此前登记的 notebook 评估单元启动了原生 PyTorch 子进程。待同时验证 Jittor 兼容前端在 notebook 与评估子进程中的归属及 CUDA 推理。",
+            "en": "The earlier notebook evaluation cells launched native PyTorch subprocesses. Rerun with verified Jittor Torch frontend ownership in the notebook and its evaluation subprocesses, and verify CUDA inference."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -68,10 +69,11 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "transformer-lens:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/transformer-lens.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "此前登记的脚本由原生 PyTorch 执行。待在同一上游提交上启用 Jittor 兼容前端并复验 CUDA 推理。",
+            "en": "The earlier script used native PyTorch. Rerun on the pinned upstream revision with the Jittor compatibility frontend active and CUDA inference verified."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -107,8 +109,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。",
-            "en": "Measured on an RTX 4090 (WANDB_MODE=offline): the CLI cell exits 0 (phi-2 trust_remote_code, hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6, limit 10, logged to W&B offline). The final cell passes a comma string to the Python API, `lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`; lm_eval 0.4.13 accepts only a task-name list and raises KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name. Comma splitting exists only in the CLI, so the notebook cannot finish unmodified at this pin (notebook/API version drift); it is not counted as verified."
+            "zh": "旧的原生 PyTorch 对照运行在 W&B 离线模式下完成了 CLI 单元。最后一个单元将逗号分隔字符串传给 simple_evaluate，触发 KeyError。固定版本的 Python API 需要任务名列表。Jittor CUDA 复跑待验证。",
+            "en": "The previous native PyTorch control completed the CLI cell in W&B offline mode. The final cell passes a comma-separated string to simple_evaluate and raises KeyError. The pinned Python API expects a list of task names. Jittor CUDA rerun pending."
           }
         },
         "rocm": {
