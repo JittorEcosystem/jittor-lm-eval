@@ -13,7 +13,7 @@
     ]
   },
   "selection_note": {
-    "zh": "evaluator 是 4 个 14m golden 对比节点的有界选择；160m 用例单个需下载 650MB 权重并运行超过 10 分钟，不在 smoke 预算内",
-    "en": "the evaluator suite is a bounded selection of the four 14m golden-comparison nodes; each 160m node needs a 650 MB download and runs over 10 minutes, outside the smoke budget"
+    "zh": "evaluator 运行完整的官方 test_evaluator.py（8 个节点，含 160m 与 14m）",
+    "en": "the evaluator suite runs the complete official test_evaluator.py (8 nodes, 160m and 14m included)"
   }
 }

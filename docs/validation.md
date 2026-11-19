@@ -17,7 +17,7 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 已验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 部分验证 |
+| Ascend | 已验证 |
 
 **官方套件 / NVIDIA / CUDA**
 
@@ -27,8 +27,7 @@
 **官方套件 / Ascend**
 
 - `registry`：采集 51、通过 51、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
-- `evaluator`：采集 4、通过 1、失败 3、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
-  失败节点：upstream.snapshot.tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]
+- `evaluator`：采集 8、通过 8、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `d6de81643928`
 
 <a id="lm-eval-overview"></a>
 
