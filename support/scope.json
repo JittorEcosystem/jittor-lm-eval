@@ -108,8 +108,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：示例先调用 wandb.login()，需要 Weights & Biases 账号/网络；随后用 phi-2（trust_remote_code）跑 hellaswag/mmlu。离线环境无凭据，未执行。",
-            "en": "Measured on an RTX 4090: the example starts with wandb.login(), which needs a Weights & Biases account and network access, then evaluates phi-2 (trust_remote_code) on hellaswag/mmlu. No credentials are available offline, so it was not run."
+            "zh": "RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。",
+            "en": "Measured on an RTX 4090 (WANDB_MODE=offline): the CLI cell exits 0 (phi-2 trust_remote_code, hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6, limit 10, logged to W&B offline). The final cell passes a comma string to the Python API, `lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`; lm_eval 0.4.13 accepts only a task-name list and raises KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name. Comma splitting exists only in the CLI, so the notebook cannot finish unmodified at this pin (notebook/API version drift); it is not counted as verified."
           }
         },
         "rocm": {
