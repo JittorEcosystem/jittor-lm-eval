@@ -38,7 +38,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：概览 notebook 以 EleutherAI/pythia-2.8b 运行 MMLU 演示任务，并包含 Colab 专用单元（google.colab.files）；本环境未下载该权重，未执行。 |
+| NVIDIA / CUDA | 已验证 | official suite examples/lm-eval-overview.ipynb |
+
+证据：`support/results.json` 的 `lm-eval-overview:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 

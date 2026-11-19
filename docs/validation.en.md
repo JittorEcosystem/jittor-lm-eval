@@ -38,7 +38,9 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the overview notebook evaluates EleutherAI/pythia-2.8b on the MMLU demo tasks and includes Colab-only cells (google.colab.files); the weights were not downloaded here, so it was not run. |
+| NVIDIA / CUDA | Verified | official suite examples/lm-eval-overview.ipynb |
+
+Evidence: `lm-eval-overview:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
