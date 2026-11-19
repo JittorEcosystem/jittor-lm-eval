@@ -25,15 +25,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "rocm": {
@@ -46,8 +46,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         }
       }
@@ -64,15 +64,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "rocm": {
@@ -85,8 +85,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         }
       }
@@ -103,15 +103,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "rocm": {
@@ -124,8 +124,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         }
       }
@@ -142,15 +142,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         },
         "rocm": {
@@ -163,8 +163,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 smoke 依赖 HuggingFace 的模型权重与数据集；本机到 huggingface.co 网络不可达（Errno 101），只有 2 个离线用例可执行",
-            "en": "The official smoke needs HuggingFace model weights and datasets; huggingface.co is unreachable from this host (Errno 101), so only the 2 offline tests execute"
+            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
+            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
           }
         }
       }
