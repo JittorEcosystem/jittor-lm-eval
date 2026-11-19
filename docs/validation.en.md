@@ -17,7 +17,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Verified |
 | AMD / ROCm | Unverified |
-| Ascend | Partially verified |
+| Ascend | Verified |
 
 **Official suites / NVIDIA / CUDA**
 
@@ -27,8 +27,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 **Official suites / Ascend**
 
 - `registry`: 51 collected, 51 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
-- `evaluator`: 4 collected, 1 passed, 3 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
-  failing nodes: upstream.snapshot.tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu], upstream.snapshot.tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]
+- `evaluator`: 8 collected, 8 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
 
 <a id="lm-eval-overview"></a>
 
