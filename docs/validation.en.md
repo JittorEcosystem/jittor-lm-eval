@@ -39,7 +39,7 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the overview notebook evaluates EleutherAI/pythia-2.8b on the MMLU demo tasks and includes Colab-only cells (google.colab.files); the weights were not downloaded here, so it was not run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
@@ -52,7 +52,7 @@ Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example imports transformer_lens.HookedTransformer; TransformerLens 4.x removed that class, and 2.16.1 needs an older transformers (it reads GPTNeoXConfig.rotary_pct, removed in 4.56). The example's dependency range conflicts with the transformers version lm-eval 0.4.13 runs on; this is an upstream version issue. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
@@ -65,7 +65,7 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example starts with wandb.login(), which needs a Weights & Biases account and network access, then evaluates phi-2 (trust_remote_code) on hellaswag/mmlu. No credentials are available offline, so it was not run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 
@@ -78,6 +78,6 @@ Upstream example: [`examples/visualize-zeno.ipynb`](https://github.com/EleutherA
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example sets ZENO_API_KEY and calls scripts/zeno_visualize.py to upload results to the Zeno cloud; no credentials exist here, so it was not run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
