@@ -45,8 +45,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "Ascend 910B3 实测：notebook 的每个评测单元都硬编码 EleutherAI/pythia-2.8b（约 5.6 GB）并通过 !pip/!lm_eval 调用 Colab 与 accelerate，最后还有 google.colab.files 单元；本机未下载该 checkpoint，且这些外部单元无法执行。",
+            "en": "Measured on Ascend 910B3: every evaluation cell hardcodes EleutherAI/pythia-2.8b (~5.6 GB) and invokes !pip/!lm_eval through Colab and accelerate, ending with a google.colab.files cell; the checkpoint is not downloaded here and those external cells cannot run."
           }
         }
       }
@@ -81,11 +81,10 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
-          }
+          "status": "bounded_pass",
+          "run_id": "example:transformer-lens:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute"
         }
       }
     },
@@ -122,8 +121,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。",
+            "en": "Measured on Ascend 910B3: the notebook reads online runs through wandb.Api() and needs a W&B account/API key, which this host does not have."
           }
         }
       }
@@ -161,8 +160,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "Ascend 910B3 实测：notebook 需要 Zeno 账号与在线项目（zeno_client 上传/读取），本机无此凭据。",
+            "en": "Measured on Ascend 910B3: the notebook needs a Zeno account and an online project (zeno_client upload/read); this host has no such credentials."
           }
         }
       }
