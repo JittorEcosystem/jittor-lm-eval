@@ -199,6 +199,56 @@
       "skipped": 0,
       "errors": 0,
       "not_applicable_count": 0
+    },
+    "smoke:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "tests/test_evaluator.py"
+        ]
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/home/yizhang/work/eco/evidence/lmeval_smoke_cuda.json.junit.xml",
+        "tests/test_evaluator.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.tests.test_evaluator::test_evaluator[['arc_easy']-10-hf-pretrained=EleutherAI/pythia-160m,dtype=float32,device=cpu-0]",
+        "upstream.snapshot.tests.test_evaluator::test_evaluator[['mmlu_abstract_algebra']-None-hf-pretrained=EleutherAI/pythia-160m,dtype=float32,device=cpu-10000]",
+        "upstream.snapshot.tests.test_evaluator::test_printed_results[['ai2_arc']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "upstream.snapshot.tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "upstream.snapshot.tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "upstream.snapshot.tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "upstream.snapshot.tests.test_evaluator::test_make_table_regression_preserves_hierarchy_and_metadata",
+        "upstream.snapshot.tests.test_evaluator::test_make_table_regression_sorted_results_is_alphabetical"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "upstream_commit": "d6de81643928d653435c431bae19945d41d32520",
+      "upstream_version": "v0.4.13",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "lm_eval": "0.4.13"
+      },
+      "recorded_at": "2026-11-19T01:21:20.873257+00:00",
+      "collected": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes applied; the pinned compat still lacks them"
     }
   }
 }
