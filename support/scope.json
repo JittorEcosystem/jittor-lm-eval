@@ -48,8 +48,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "使用框架候选 1d993ae2558e902423dd608b2d96966e804adf36 在单张 Ascend 910B3 上预检。Notebook 的 BoolQ 原始任务配置配合 Pythia-70M 完成 10 条样本、20 次 loglikelihood 请求，CPU 回退为零。官方 notebook 指定 Pythia-2.8B，仍待验证。现用数据加载器拒绝 CoLA 配置中的 glue 数据集 ID，最后的 process_docs 单元引用了未定义的 doc 和 out_doc。",
-            "en": "Preflight on one Ascend 910B3 with framework candidate 1d993ae2558e902423dd608b2d96966e804adf36. The notebook's original BoolQ task configuration completed 10 samples and 20 loglikelihood requests with Pythia-70M and zero CPU fallback. Verification with the notebook's Pythia-2.8B checkpoint is pending. The dataset loader rejects the CoLA configuration's glue identifier, and the final process_docs cell references undefined doc and out_doc names."
+            "zh": "在单张 Ascend 910B3 上，框架候选 ec3a986547e03c6508aba7b05da9ba6a8b93fa3c 使用 notebook 的原始 BoolQ 任务配置和指定的 Pythia-2.8B 权重（版本 2a259cdd96a4beb1cdf467512e3904197345f6a9），完成 10 条样本和 20 次 loglikelihood 请求，CPU 回退为零。运行使用本地命令行和 --limit 10。现用数据加载器拒绝 CoLA 的 glue 数据集 ID，最后的 process_docs 单元引用未定义的 doc 和 out_doc。",
+            "en": "On one Ascend 910B3, framework candidate ec3a986547e03c6508aba7b05da9ba6a8b93fa3c used the notebook's original BoolQ task configuration and specified Pythia-2.8B checkpoint (revision 2a259cdd96a4beb1cdf467512e3904197345f6a9) to complete 10 samples and 20 loglikelihood requests with zero CPU fallback. The run used a local CLI and --limit 10. The dataset loader rejects CoLA's glue identifier, and the final process_docs cell references undefined doc and out_doc names."
           }
         }
       }
