@@ -2,22 +2,22 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Rendered from the same scope and evidence as the support table; every task has a fixed section.
+Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.
 
 [Feature and hardware support](support.en.md) · [Acceptance and reproduction](testing.en.md)
 
 <a id="unit-tests"></a>
 
-## Unit tests
+## Upstream unit tests
 
 Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
 | CPU | Unverified |
-| NVIDIA / CUDA | Verified |
+| NVIDIA / CUDA | Passed |
 | AMD / ROCm | Unverified |
-| Ascend | Verified |
+| Ascend | Passed |
 
 **Official suites / NVIDIA / CUDA**
 
@@ -28,6 +28,23 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 - `registry`: 51 collected, 51 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
 - `evaluator`: 8 collected, 8 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d6de81643928`
+
+<a id="transformer-lens"></a>
+
+## TransformerLens integration
+
+Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/transformer-lens.py)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| NVIDIA / CUDA | Passed | official suite examples/transformer-lens.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Passed | official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute |
+
+See `transformer-lens:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:transformer-lens:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="lm-eval-overview"></a>
 
@@ -42,24 +59,7 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: every evaluation cell hardcodes EleutherAI/pythia-2.8b (~5.6 GB) and invokes !pip/!lm_eval through Colab and accelerate, ending with a google.colab.files cell; the checkpoint is not downloaded here and those external cells cannot run. |
 
-Evidence: `lm-eval-overview:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="transformer-lens"></a>
-
-## TransformerLens integration
-
-Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/examples/transformer-lens.py)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
-| NVIDIA / CUDA | Verified | official suite examples/transformer-lens.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | official examples/transformer-lens.py: pythia-70m + arc_easy ran to completion (acc 0.3897, acc_norm 0.3594) with transformer_lens 3.9 (transformers 5.9) and the environment's lm_eval HFLM getattr(out, 'logits', out) fallback for the example's Python-side adapter attribute |
-
-Evidence: `transformer-lens:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-Evidence: `example:transformer-lens:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `lm-eval-overview:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="visualize-wandb"></a>
 
