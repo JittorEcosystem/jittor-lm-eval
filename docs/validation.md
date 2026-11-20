@@ -38,7 +38,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 未验证 | 此前登记的 notebook 评估单元启动了原生 PyTorch 子进程。待同时验证 Jittor 兼容前端在 notebook 与评估子进程中的归属及 CUDA 推理。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 版本在 RTX 4090 上运行 Overview 的六个原 CLI 命令，使用同一 Pythia-2.8B 权重和原任务，每项按原限制评估 10 条。修正教程 process_docs 未定义变量，Colab 样本查看改为本地读取。六个子进程均验证 Jittor 前端和实际 CUDA 执行，回退 0 次。 |
+
+证据：`support/results.json` 的 `example:lm-eval-overview:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 的每个评测单元都硬编码 EleutherAI/pythia-2.8b（约 5.6 GB）并通过 !pip/!lm_eval 调用 Colab 与 accelerate，最后还有 google.colab.files 单元；本机未下载该 checkpoint，且这些外部单元无法执行。 |
 
@@ -68,7 +70,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
-| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，Phi-2 的 CLI 离线 W&B 单元通过。修正任务名列表后，Python 全量评估完成 HellaSwag 与 MMLU abstract algebra 的 40,568 次评分，后端回退 0 次。随后 WandbLogger 构造因 project 参数报错。改用 init_args 后离线日志预检通过，全量复跑将在记录日志前保存结果。 |
+| NVIDIA / CUDA | 已验证 | 原 Phi-2 notebook 在固定 Jittor 版本、RTX 4090 上完成 CLI 小样本和 Python 全量评估。使用当前 API 的任务列表与 init_args，W&B 离线运行。Python 结果完整保存 HellaSwag 10,042 条、MMLU abstract algebra 100 条，准确率分别 55.85% 和 31.0%。W&B 表保留 HellaSwag 10,000 行，完整样本另存，回退 0 次。 |
+
+证据：`support/results.json` 的 `example:visualize-wandb:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。 |
 

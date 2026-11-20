@@ -30,10 +30,12 @@
           }
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:lm-eval-overview:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "此前登记的 notebook 评估单元启动了原生 PyTorch 子进程。待同时验证 Jittor 兼容前端在 notebook 与评估子进程中的归属及 CUDA 推理。",
-            "en": "The earlier notebook evaluation cells launched native PyTorch subprocesses. Rerun with verified Jittor Torch frontend ownership in the notebook and its evaluation subprocesses, and verify CUDA inference."
+            "zh": "固定 Jittor 版本在 RTX 4090 上运行 Overview 的六个原 CLI 命令，使用同一 Pythia-2.8B 权重和原任务，每项按原限制评估 10 条。修正教程 process_docs 未定义变量，Colab 样本查看改为本地读取。六个子进程均验证 Jittor 前端和实际 CUDA 执行，回退 0 次。",
+            "en": "The Overview notebook ran all six CLI calls on an RTX 4090 with pinned Jittor, the same Pythia-2.8B snapshot and original tasks, each with the original limit of 10. The undefined process_docs variable was corrected, and the Colab sample viewer used a local read. All six child processes verified Jittor ownership and CUDA execution with zero fallback."
           }
         },
         "rocm": {
@@ -109,10 +111,12 @@
           }
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:visualize-wandb:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "在固定 Jittor 版本和 RTX 4090 上，Phi-2 的 CLI 离线 W&B 单元通过。修正任务名列表后，Python 全量评估完成 HellaSwag 与 MMLU abstract algebra 的 40,568 次评分，后端回退 0 次。随后 WandbLogger 构造因 project 参数报错。改用 init_args 后离线日志预检通过，全量复跑将在记录日志前保存结果。",
-            "en": "On the pinned Jittor version and an RTX 4090, the Phi-2 CLI cell completed with offline W&B. With task names supplied as a list, the full Python evaluation completed 40,568 HellaSwag and MMLU abstract algebra scoring requests with zero backend fallback. The subsequent WandbLogger constructor rejected project. The init_args offline logging preflight passed, and the full rerun persists the evaluation before logging."
+            "zh": "原 Phi-2 notebook 在固定 Jittor 版本、RTX 4090 上完成 CLI 小样本和 Python 全量评估。使用当前 API 的任务列表与 init_args，W&B 离线运行。Python 结果完整保存 HellaSwag 10,042 条、MMLU abstract algebra 100 条，准确率分别 55.85% 和 31.0%。W&B 表保留 HellaSwag 10,000 行，完整样本另存，回退 0 次。",
+            "en": "The Phi-2 notebook completed the CLI sample and the full Python evaluation on the pinned Jittor version and an RTX 4090. It used the current task-list and init_args API with offline W&B. All 10,042 HellaSwag and 100 MMLU abstract algebra samples were saved, with 55.85% and 31.0% accuracy. The W&B HellaSwag table contains 10,000 rows and the complete sample data is stored separately. Backend fallback was zero."
           }
         },
         "rocm": {
