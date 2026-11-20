@@ -48,8 +48,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 的每个评测单元都硬编码 EleutherAI/pythia-2.8b（约 5.6 GB）并通过 !pip/!lm_eval 调用 Colab 与 accelerate，最后还有 google.colab.files 单元；本机未下载该 checkpoint，且这些外部单元无法执行。",
-            "en": "Measured on Ascend 910B3: every evaluation cell hardcodes EleutherAI/pythia-2.8b (~5.6 GB) and invokes !pip/!lm_eval through Colab and accelerate, ending with a google.colab.files cell; the checkpoint is not downloaded here and those external cells cannot run."
+            "zh": "使用框架候选 1d993ae2558e902423dd608b2d96966e804adf36 在单张 Ascend 910B3 上预检。Notebook 的 BoolQ 原始任务配置配合 Pythia-70M 完成 10 条样本、20 次 loglikelihood 请求，CPU 回退为零。官方 notebook 指定 Pythia-2.8B，仍待验证。现用数据加载器拒绝 CoLA 配置中的 glue 数据集 ID，最后的 process_docs 单元引用了未定义的 doc 和 out_doc。",
+            "en": "Preflight on one Ascend 910B3 with framework candidate 1d993ae2558e902423dd608b2d96966e804adf36. The notebook's original BoolQ task configuration completed 10 samples and 20 loglikelihood requests with Pythia-70M and zero CPU fallback. Verification with the notebook's Pythia-2.8B checkpoint is pending. The dataset loader rejects the CoLA configuration's glue identifier, and the final process_docs cell references undefined doc and out_doc names."
           }
         }
       }

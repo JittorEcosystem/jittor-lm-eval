@@ -57,7 +57,7 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 | CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
 | NVIDIA / CUDA | Partially verified | The RTX 4090 run covered BoolQ, CoLA, MMLU geography, continuation and function-prompt evaluation. The run omitted the Colab results viewer and the final process_docs example, which references undefined doc and out_doc names. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: every evaluation cell hardcodes EleutherAI/pythia-2.8b (~5.6 GB) and invokes !pip/!lm_eval through Colab and accelerate, ending with a google.colab.files cell; the checkpoint is not downloaded here and those external cells cannot run. |
+| Ascend | Blocked | Preflight on one Ascend 910B3 with framework candidate 1d993ae2558e902423dd608b2d96966e804adf36. The notebook's original BoolQ task configuration completed 10 samples and 20 loglikelihood requests with Pythia-70M and zero CPU fallback. Verification with the notebook's Pythia-2.8B checkpoint is pending. The dataset loader rejects the CoLA configuration's glue identifier, and the final process_docs cell references undefined doc and out_doc names. |
 
 See `lm-eval-overview:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
