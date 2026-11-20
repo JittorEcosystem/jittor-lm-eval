@@ -14,10 +14,14 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 | Device | Result |
 | --- | --- |
-| CPU | Unverified |
+| CPU | Verified |
 | NVIDIA / CUDA | Verified |
 | AMD / ROCm | Unverified |
 | Ascend | Verified |
+
+**Official suites / CPU**
+
+- `evaluator`: 8 collected, 8 passed, 0 failed, 0 skipped; hardware AMD EPYC 7763 64-Core Processor (probe); commit `d6de81643928`
 
 **Official suites / NVIDIA / CUDA**
 
@@ -37,7 +41,7 @@ Upstream example: [`examples/lm-eval-overview.ipynb`](https://github.com/Eleuthe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| CPU | Unverified | The complete CPU evaluator suite passed on the locked framework. The overview notebook's CPU workflow is untested. |
 | NVIDIA / CUDA | Verified | The Overview notebook ran all six CLI calls on an RTX 4090 with pinned Jittor, the same Pythia-2.8B snapshot and original tasks, each with the original limit of 10. The undefined process_docs variable was corrected, and the Colab sample viewer used a local read. All six child processes verified Jittor ownership and CUDA execution with zero fallback. |
 
 Evidence: `example:lm-eval-overview:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
@@ -52,7 +56,7 @@ Upstream example: [`examples/transformer-lens.py`](https://github.com/EleutherAI
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| CPU | Blocked | On the locked CPU framework, the stock example tokenized 9,501 requests and stopped on the first scoring call because the returned tensor lacked logits. Native PyTorch evaluated all 2,376 ARC-Easy questions. |
 | NVIDIA / CUDA | Verified | The unchanged upstream TransformerLens example ran Pythia-70m on one RTX 4090 and completed the full ARC-Easy test split. It evaluated 2,376 questions and 9,501 candidate answers. The model device was CUDA with 38.97% accuracy and zero backend fallback attempts. |
 
 Evidence: `example:transformer-lens:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
@@ -69,7 +73,7 @@ Upstream example: [`examples/visualize-wandb.ipynb`](https://github.com/Eleuther
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| CPU | Unverified | The W&B notebook's CPU workflow is untested. The CPU evaluator suite passed separately. |
 | NVIDIA / CUDA | Verified | The Phi-2 notebook completed the CLI sample and the full Python evaluation on the pinned Jittor version and an RTX 4090. It used the current task-list and init_args API with offline W&B. All 10,042 HellaSwag and 100 MMLU abstract algebra samples were saved, with 55.85% and 31.0% accuracy. The W&B HellaSwag table contains 10,000 rows and the complete sample data is stored separately. Backend fallback was zero. |
 
 Evidence: `example:visualize-wandb:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
@@ -84,7 +88,7 @@ Upstream example: [`examples/visualize-zeno.ipynb`](https://github.com/EleutherA
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page |
+| CPU | Blocked | The stock notebook requires credentials for a Zeno project to upload and read results. |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the example sets ZENO_API_KEY and calls scripts/zeno_visualize.py to upload results to the Zeno cloud; no credentials exist here, so it was not run. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: the notebook needs a Zeno account and an online project (zeno_client upload/read); this host has no such credentials. |

@@ -309,6 +309,63 @@
       "skipped": 0,
       "errors": 0,
       "not_applicable_count": 0
+    },
+    "evaluator:cpu": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "hardware_count": 1,
+      "hardware_source": "probe",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_repository": "https://github.com/uyzhang/jittor",
+      "integration_branch": "task/compat-ascend-2.0.2",
+      "suite": "evaluator",
+      "suites": {
+        "evaluator": [
+          "tests/test_evaluator.py"
+        ]
+      },
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "pinned.xml",
+        "tests/test_evaluator.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "tests.test_evaluator::test_evaluator[['arc_easy']-10-hf-pretrained=EleutherAI/pythia-160m,dtype=float32,device=cpu-0]",
+        "tests.test_evaluator::test_evaluator[['mmlu_abstract_algebra']-None-hf-pretrained=EleutherAI/pythia-160m,dtype=float32,device=cpu-10000]",
+        "tests.test_evaluator::test_printed_results[['ai2_arc']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "tests.test_evaluator::test_printed_results[['mmlu_stem']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "tests.test_evaluator::test_printed_results[['lambada_openai']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "tests.test_evaluator::test_printed_results[['wikitext']-10-hf-pretrained=EleutherAI/pythia-14m-deduped,dtype=float32,device=cpu]",
+        "tests.test_evaluator::test_make_table_regression_preserves_hierarchy_and_metadata",
+        "tests.test_evaluator::test_make_table_regression_sorted_results_is_alphabetical"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "not_applicable": [],
+      "platform_skip_override": false,
+      "upstream_commit": "d6de81643928d653435c431bae19945d41d32520",
+      "upstream_version": "v0.4.13",
+      "recorded_at": "2026-11-20T16:16:33.810060+08:00",
+      "collected": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "not_applicable_count": 0,
+      "slurm_job_id": "194952",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "1029c8df9269ec70cd87662ceaf36ef7aaee0c90bf40ee7c01367d67c6486731"
     }
   },
   "example_runs": {

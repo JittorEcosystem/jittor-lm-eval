@@ -23,10 +23,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
+          "status": "unverified",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "锁定框架已通过完整 CPU evaluator 套件，原版总览 notebook 的 CPU 工作流尚未执行。",
+            "en": "The complete CPU evaluator suite passed on the locked framework. The overview notebook's CPU workflow is untested."
           }
         },
         "cuda": {
@@ -66,8 +66,8 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "锁定框架下的原版 CPU 示例完成 9,501 个请求的分词，首次评分因返回张量缺少 logits 停止。原生 PyTorch 完成全部 2,376 道 ARC-Easy 题。",
+            "en": "On the locked CPU framework, the stock example tokenized 9,501 requests and stopped on the first scoring call because the returned tensor lacked logits. Native PyTorch evaluated all 2,376 ARC-Easy questions."
           }
         },
         "cuda": {
@@ -104,10 +104,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
+          "status": "unverified",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "原版 W&B notebook 的 CPU 工作流尚未执行，CPU evaluator 套件已单独通过。",
+            "en": "The W&B notebook's CPU workflow is untested. The CPU evaluator suite passed separately."
           }
         },
         "cuda": {
@@ -147,8 +147,8 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "原版 notebook 需要有权访问 Zeno 项目的凭据才能执行上传和读取结果。",
+            "en": "The stock notebook requires credentials for a Zeno project to upload and read results."
           }
         },
         "cuda": {

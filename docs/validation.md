@@ -14,10 +14,14 @@
 
 | 设备 | 结果 |
 | --- | --- |
-| CPU | 未验证 |
+| CPU | 已验证 |
 | NVIDIA / CUDA | 已验证 |
 | AMD / ROCm | 未验证 |
 | Ascend | 已验证 |
+
+**官方套件 / CPU**
+
+- `evaluator`：采集 8、通过 8、失败 0、跳过 0；硬件 AMD EPYC 7763 64-Core Processor (probe)；commit `d6de81643928`
 
 **官方套件 / NVIDIA / CUDA**
 
@@ -37,7 +41,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| CPU | 未验证 | 锁定框架已通过完整 CPU evaluator 套件，原版总览 notebook 的 CPU 工作流尚未执行。 |
 | NVIDIA / CUDA | 已验证 | 固定 Jittor 版本在 RTX 4090 上运行 Overview 的六个原 CLI 命令，使用同一 Pythia-2.8B 权重和原任务，每项按原限制评估 10 条。修正教程 process_docs 未定义变量，Colab 样本查看改为本地读取。六个子进程均验证 Jittor 前端和实际 CUDA 执行，回退 0 次。 |
 
 证据：`support/results.json` 的 `example:lm-eval-overview:cuda`（`python tools/run_upstream_tests.py` 生成）。
@@ -52,7 +56,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| CPU | 阻塞 | 锁定框架下的原版 CPU 示例完成 9,501 个请求的分词，首次评分因返回张量缺少 logits 停止。原生 PyTorch 完成全部 2,376 道 ARC-Easy 题。 |
 | NVIDIA / CUDA | 已验证 | 单张 RTX 4090 执行未修改的上游 TransformerLens 示例。Pythia-70m 完成 ARC-Easy 测试集全部 2,376 道题及 9,501 次候选答案评分。模型设备为 CUDA，准确率 38.97%，后端回退 0 次。 |
 
 证据：`support/results.json` 的 `example:transformer-lens:cuda`（`python tools/run_upstream_tests.py` 生成）。
@@ -69,7 +73,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| CPU | 未验证 | 原版 W&B notebook 的 CPU 工作流尚未执行，CPU evaluator 套件已单独通过。 |
 | NVIDIA / CUDA | 已验证 | 原 Phi-2 notebook 在固定 Jittor 版本、RTX 4090 上完成 CLI 小样本和 Python 全量评估。使用当前 API 的任务列表与 init_args，W&B 离线运行。Python 结果完整保存 HellaSwag 10,042 条、MMLU abstract algebra 100 条，准确率分别 55.85% 和 31.0%。W&B 表保留 HellaSwag 10,000 行，完整样本另存，回退 0 次。 |
 
 证据：`support/results.json` 的 `example:visualize-wandb:cuda`（`python tools/run_upstream_tests.py` 生成）。
@@ -84,7 +88,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
+| CPU | 阻塞 | 原版 notebook 需要有权访问 Zeno 项目的凭据才能执行上传和读取结果。 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：示例设置 ZENO_API_KEY 并调用 scripts/zeno_visualize.py 上传结果，需要 Zeno 云服务凭据；本环境没有，未执行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 需要 Zeno 账号与在线项目（zeno_client 上传/读取），本机无此凭据。 |
