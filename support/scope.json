@@ -124,8 +124,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 notebook 调用 wandb.login()，完整在线流程需要 W&B 凭据。固定上游版本还会把最后一格传给 simple_evaluate 的逗号串作为单一任务名处理，CUDA 复现记录为 KeyError。",
-            "en": "The notebook calls wandb.login() and the online workflow requires W&B credentials. At the pinned upstream revision, simple_evaluate treats the final cell's comma-delimited string as a single task name. The CUDA reproduction records a KeyError."
+            "zh": "在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。完整在线流程还需要 W&B 凭据。",
+            "en": "The pinned lm-eval and Jittor versions on the Ascend host reproduced KeyError when the notebook's final tasks argument was passed to TaskManager. The comma-separated string was treated as a single task name. The online workflow also requires W&B credentials."
           }
         }
       }
@@ -163,8 +163,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "示例将评测设备写为 --device mps，Ascend 需要使用对应设备参数。后续上传需要 Zeno API 凭据和目标项目。",
-            "en": "The example sets --device mps for evaluation, so an Ascend run needs the corresponding device argument. The upload also requires Zeno API credentials and a destination project."
+            "zh": "官方 notebook 的评测命令指定 --device mps。在固定 Jittor 的 Ascend 环境中，最小张量分配复现了 MPS 放置不受支持的错误。模型评测仍待运行，上传需要 Zeno API 凭据和目标项目。",
+            "en": "The official notebook specifies --device mps. A minimal tensor allocation on the pinned Jittor Ascend runtime reproduced the unsupported MPS placement error. Model evaluation remains pending, and upload requires Zeno API credentials and a target project."
           }
         }
       }

@@ -72,7 +72,7 @@
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks="hellaswag,mmlu_abstract_algebra")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方 notebook 调用 wandb.login()，完整在线流程需要 W&B 凭据。固定上游版本还会把最后一格传给 simple_evaluate 的逗号串作为单一任务名处理，CUDA 复现记录为 KeyError。 |
+| Ascend | 阻塞 | 在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。完整在线流程还需要 W&B 凭据。 |
 
 <a id="visualize-zeno"></a>
 
@@ -85,4 +85,4 @@
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：示例设置 ZENO_API_KEY 并调用 scripts/zeno_visualize.py 上传结果，需要 Zeno 云服务凭据；本环境没有，未执行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 示例将评测设备写为 --device mps，Ascend 需要使用对应设备参数。后续上传需要 Zeno API 凭据和目标项目。 |
+| Ascend | 阻塞 | 官方 notebook 的评测命令指定 --device mps。在固定 Jittor 的 Ascend 环境中，最小张量分配复现了 MPS 放置不受支持的错误。模型评测仍待运行，上传需要 Zeno API 凭据和目标项目。 |
