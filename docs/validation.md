@@ -72,7 +72,7 @@
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks="hellaswag,mmlu_abstract_algebra")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。改用任务名列表后，候选框架 4952e8ee2e43d18ebe8201e2322e5fe754622baf 在单张 Ascend 910B3 上使用本地 Pythia-2.8B 权重，对 mmlu_abstract_algebra 的 10 条样本完成了 40 次 loglikelihood 请求，保存了逐样本结果，准确率为 0.20。此次运行替换了原示例的 Phi-2，且只执行了代数任务。HellaSwag 数据请求超时，W&B SDK 下载中断，离线日志和在线上传尚未完成。 |
+| Ascend | 阻塞 | 在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。改用任务名列表后，候选框架 4952e8ee2e43d18ebe8201e2322e5fe754622baf 在单张 Ascend 910B3 上使用本地 Pythia-2.8B 权重，对 mmlu_abstract_algebra 的 10 条样本完成了 40 次 loglikelihood 请求，保存了逐样本结果，准确率为 0.20。此次运行替换了原示例的 Phi-2，且只执行了代数任务。HellaSwag 数据请求超时。后续用保存的结果实测发现，原 notebook 直接传 project 和 job_type 会触发 TypeError，固定版本的 WandbLogger 通过 init_args 接收这些参数。改用该签名后，W&B 0.16.6 在为 NumPy 2 补两处旧类型别名并跳过未使用的打印器初始化的本地验证环境中完成离线写入。核对了准确率 0.20、10 行逐样本表和两个本地 JSON 产物。在线上传尚未验证。 |
 
 <a id="visualize-zeno"></a>
 
