@@ -124,8 +124,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。完整在线流程还需要 W&B 凭据。",
-            "en": "The pinned lm-eval and Jittor versions on the Ascend host reproduced KeyError when the notebook's final tasks argument was passed to TaskManager. The comma-separated string was treated as a single task name. The online workflow also requires W&B credentials."
+            "zh": "在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。改用任务名列表后，候选框架 4952e8ee2e43d18ebe8201e2322e5fe754622baf 在单张 Ascend 910B3 上使用本地 Pythia-2.8B 权重，对 mmlu_abstract_algebra 的 10 条样本完成了 40 次 loglikelihood 请求，保存了逐样本结果，准确率为 0.20。此次运行替换了原示例的 Phi-2，且只执行了代数任务。HellaSwag 数据请求超时，W&B SDK 下载中断，离线日志和在线上传尚未完成。",
+            "en": "The pinned lm-eval and Jittor versions on the Ascend host reproduced KeyError when the notebook's final tasks argument was passed to TaskManager. The comma-separated string was treated as a single task name. With a task-name list, Jittor candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran 40 loglikelihood requests for 10 mmlu_abstract_algebra samples on one Ascend 910B3, saved per-sample results, and returned accuracy 0.20. This run used local Pythia-2.8B weights in place of Phi-2 and covered only abstract algebra. HellaSwag data requests timed out and the W&B SDK download was interrupted. Offline logging and online upload remain unverified."
           }
         }
       }
