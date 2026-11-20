@@ -57,7 +57,7 @@
 | CPU | 阻塞 | 示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding |
 | NVIDIA / CUDA | 部分验证 | RTX 4090 的记录覆盖 BoolQ、CoLA、MMLU 地理、续写和函数提示五项评测。运行跳过 Colab 结果查看器以及引用未定义 doc / out_doc 的最后一个 process_docs 示例。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 在单张 Ascend 910B3 上，框架候选 ec3a986547e03c6508aba7b05da9ba6a8b93fa3c 使用 notebook 的原始任务配置和指定的 Pythia-2.8B 权重（版本 2a259cdd96a4beb1cdf467512e3904197345f6a9），完成 BoolQ、MMLU 地理、续写和函数提示四项评测。每项使用 10 条样本，共 140 次 loglikelihood 请求，CPU 回退为零。运行使用本地命令行。CoLA 原配置的 glue ID 被数据加载器拒绝，改用同一数据集的完整 ID nyu-mll/glue 后完成 10 条样本和 20 次评分请求，CPU 回退为零。最后的 process_docs 单元引用未定义的 doc 和 out_doc，Colab 结果查看器未运行。 |
+| Ascend | 阻塞 | 在单张 Ascend 910B3 上，框架候选 ec3a986547e03c6508aba7b05da9ba6a8b93fa3c 使用 notebook 的原始任务配置和指定的 Pythia-2.8B 权重（版本 2a259cdd96a4beb1cdf467512e3904197345f6a9），完成 BoolQ、MMLU 地理、续写和函数提示四项评测。每项使用 10 条样本，共 140 次 loglikelihood 请求，CPU 回退为零。运行使用本地命令行。CoLA 原配置的 glue ID 被数据加载器拒绝，改用同一数据集的完整 ID nyu-mll/glue 后完成 10 条样本和 20 次评分请求，CPU 回退为零。最后的 process_docs 单元引用未定义的 doc 和 out_doc，临时修正这两处变量引用后完成 10 条样本和 40 次评分请求，CPU 回退为零。Colab 结果查看器未运行。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `lm-eval-overview:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
