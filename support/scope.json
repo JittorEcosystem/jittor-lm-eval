@@ -30,10 +30,13 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "partial",
           "run_id": "lm-eval-overview:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/lm-eval-overview.ipynb"
+          "scope": {
+            "zh": "RTX 4090 的记录覆盖 BoolQ、CoLA、MMLU 地理、续写和函数提示五项评测。运行跳过 Colab 结果查看器以及引用未定义 doc / out_doc 的最后一个 process_docs 示例。",
+            "en": "The RTX 4090 run covered BoolQ, CoLA, MMLU geography, continuation and function-prompt evaluation. The run omitted the Colab results viewer and the final process_docs example, which references undefined doc and out_doc names."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -45,8 +48,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 的每个评测单元都硬编码 EleutherAI/pythia-2.8b（约 5.6 GB）并通过 !pip/!lm_eval 调用 Colab 与 accelerate，最后还有 google.colab.files 单元；本机未下载该 checkpoint，且这些外部单元无法执行。",
-            "en": "Measured on Ascend 910B3: every evaluation cell hardcodes EleutherAI/pythia-2.8b (~5.6 GB) and invokes !pip/!lm_eval through Colab and accelerate, ending with a google.colab.files cell; the checkpoint is not downloaded here and those external cells cannot run."
+            "zh": "在单张 Ascend 910B3 上，框架候选 ec3a986547e03c6508aba7b05da9ba6a8b93fa3c 使用 notebook 的原始任务配置和指定的 Pythia-2.8B 权重（版本 2a259cdd96a4beb1cdf467512e3904197345f6a9），完成 BoolQ、MMLU 地理、续写和函数提示四项评测。每项使用 10 条样本，共 140 次 loglikelihood 请求，CPU 回退为零。运行使用本地命令行。CoLA 原配置的 glue ID 被数据加载器拒绝，改用同一数据集的完整 ID nyu-mll/glue 后完成 10 条样本和 20 次评分请求，CPU 回退为零。最后的 process_docs 单元引用未定义的 doc 和 out_doc，临时修正这两处变量引用后完成 10 条样本和 40 次评分请求，CPU 回退为零。Colab 结果查看器未运行。",
+            "en": "On one Ascend 910B3, framework candidate ec3a986547e03c6508aba7b05da9ba6a8b93fa3c used the notebook's original task configurations and specified Pythia-2.8B checkpoint (revision 2a259cdd96a4beb1cdf467512e3904197345f6a9) to complete BoolQ, MMLU geography, continuation, and function-prompt evaluation. The local CLI runs covered 10 samples per task and 140 loglikelihood requests in total with zero CPU fallback. The dataset loader rejected the original glue identifier. Using the fully qualified ID nyu-mll/glue completed CoLA on 10 samples with 20 scoring requests and zero CPU fallback. The final process_docs cell references undefined doc and out_doc names. Correcting those two references in the local copy completed 10 samples and 40 scoring requests with zero CPU fallback. The Colab viewer was not exercised."
           }
         }
       }
@@ -121,8 +124,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 通过 wandb.Api() 读取在线 run 并需要 W&B 账号/API key，本机无此凭据。",
-            "en": "Measured on Ascend 910B3: the notebook reads online runs through wandb.Api() and needs a W&B account/API key, which this host does not have."
+            "zh": "在固定 lm-eval 和 Jittor 版本的 Ascend 环境中，将 notebook 最后一格的原始 tasks 参数交给 TaskManager 复现了 KeyError。逗号串被当成单个任务名。改用任务名列表后，候选框架 4952e8ee2e43d18ebe8201e2322e5fe754622baf 在单张 Ascend 910B3 上使用本地 Pythia-2.8B 权重，对 mmlu_abstract_algebra 的 10 条样本完成了 40 次 loglikelihood 请求，保存了逐样本结果，准确率为 0.20。此次运行替换了原示例的 Phi-2，且只执行了代数任务。HellaSwag 数据请求超时。后续用保存的结果实测发现，原 notebook 直接传 project 和 job_type 会触发 TypeError，固定版本的 WandbLogger 通过 init_args 接收这些参数。改用该签名后，W&B 0.16.6 在为 NumPy 2 补两处旧类型别名并跳过未使用的打印器初始化的本地验证环境中完成离线写入。核对了准确率 0.20、10 行逐样本表和两个本地 JSON 产物。后续从本地 Parquet 读取官方 HellaSwag 数据，使用同一候选和 Pythia-2.8B 完成 notebook 的两项评测，各取 10 条样本。HellaSwag 准确率为 0.40，归一化准确率为 0.30。用同样的本地 logger 配置写出了两项任务的离线表。原生 torch_npu 对照使用同一权重、FP16 和相同提示，两项任务各 10 条样本均得到相同的答案选项及准确率。HellaSwag 和 MMLU 的选项 loglikelihood 最大绝对差分别为 0.158 和 0.0451。后续用原示例的 Phi-2 权重（修订 810d367871c1d460086d9f82db8696f2e0a0fcd0，两个分片均通过 SHA-256 校验）在同一候选框架和单张 Ascend 910B3 上执行 FP16 评测。任务名改用列表，每项各 10 条样本，共 80 次 loglikelihood 请求。HellaSwag 准确率 0.40，归一化准确率 0.30，MMLU 抽象代数准确率 0.60。原生 torch_npu 使用相同权重、精度和提示，两项的全部预测选项一致。Jittor 的两项逐样本表和汇总指标均写入本地 W&B 离线运行。固定框架的默认复跑在 CPU 随机初始化阶段持续运行超过四分钟后手动终止。使用 Transformers 的 no_init_weights 跳过该阶段后，固定框架加载了 453 个权重张量，首次评测前向因 ACL 矩阵乘的 float32 激活与 float16 权重类型不匹配而退出。在线上传尚待验证。",
+            "en": "The pinned lm-eval and Jittor versions on the Ascend host reproduced KeyError when the notebook's final tasks argument was passed to TaskManager. The comma-separated string was treated as a single task name. With a task-name list, Jittor candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran 40 loglikelihood requests for 10 mmlu_abstract_algebra samples on one Ascend 910B3, saved per-sample results, and returned accuracy 0.20. This run used local Pythia-2.8B weights in place of Phi-2 and covered only abstract algebra. HellaSwag data requests timed out. Replaying the saved results reproduced a second notebook error. Passing project and job_type directly to WandbLogger raises TypeError at this pin. Passing them through init_args completed offline logging with W&B 0.16.6 in a local test environment that restored two NumPy 2 type aliases and skipped initialization of the unused printer. The saved metric table reported accuracy 0.20, the sample table contained 10 rows, and two JSON artifacts were staged locally. A later run read the official HellaSwag data from local Parquet files and evaluated both notebook tasks on the same candidate with Pythia-2.8B, using 10 samples per task. HellaSwag accuracy was 0.40 and normalized accuracy was 0.30. The same local logger configuration saved offline tables for both tasks. Native torch_npu used the same checkpoint, FP16, and matching prompts. It selected the same answers for all 10 samples in each task and matched the accuracies. The maximum absolute choice loglikelihood differences were 0.158 for HellaSwag and 0.0451 for MMLU. A follow-up used the notebook's Phi-2 checkpoint (revision 810d367871c1d460086d9f82db8696f2e0a0fcd0, both shards verified by SHA-256) with FP16 on one Ascend 910B3 and the same candidate. With a task-name list, it ran 10 samples per task and 80 loglikelihood requests. HellaSwag accuracy was 0.40 and normalized accuracy was 0.30. MMLU abstract algebra accuracy was 0.60. Native torch_npu matched all predicted choices with the same weights, precision and prompts. The local W&B run saved both sample tables and aggregate metrics. The default rerun on the pinned framework was stopped after over four minutes in CPU random initialization. Using Transformers no_init_weights to bypass that step, the pinned framework loaded 453 weight tensors and failed on the first evaluation forward because ACL matrix multiplication received float32 activations and float16 weights. Online upload remains unverified."
           }
         }
       }
@@ -160,8 +163,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：notebook 需要 Zeno 账号与在线项目（zeno_client 上传/读取），本机无此凭据。",
-            "en": "Measured on Ascend 910B3: the notebook needs a Zeno account and an online project (zeno_client upload/read); this host has no such credentials."
+            "zh": "官方 notebook 的评测命令指定 --device mps。在固定 Jittor 的 Ascend 环境中，最小张量分配复现了 MPS 放置不受支持的错误。候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 在单张 Ascend 910B3 上使用 Pythia-2.8B 替代 GPT-Neo 2.7B，并从本地 Parquet 读取官方数据。HellaSwag 和 WikiText 各完成 10 条样本评测，准确率为 0.40，词级困惑度为 13.4475。相同权重、FP16 和提示的原生 torch_npu 对照得到同样的 HellaSwag 选项和准确率，WikiText 词级困惑度为 13.4489。用固定脚本中的转换函数读取评测器导出的 JSONL 时，10 条 HellaSwag 记录均把字典键的字符写成选项。实验副本改从 arg_1 取选项文本后，10 条记录均与原始选项一致。两项任务的数据集表和模型输出表已在本地生成，在线上传需要 Zeno API 凭据和目标项目。",
+            "en": "The official notebook specifies --device mps. A minimal tensor allocation on the pinned Jittor Ascend runtime reproduced the unsupported MPS placement error. Candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran HellaSwag and WikiText on one Ascend 910B3 using Pythia-2.8B in place of GPT-Neo 2.7B and official data read from local Parquet files. Each task evaluated 10 samples. HellaSwag accuracy was 0.40 and WikiText word perplexity was 13.4475. Native torch_npu with the same checkpoint, FP16, and matching prompts selected the same HellaSwag answers and matched the accuracy. Its WikiText word perplexity was 13.4489. The pinned conversion functions read evaluator-exported JSONL, but the HellaSwag converter wrote characters from argument keys as choices for all 10 records. A local copy reading choice text from arg_1 matched the original choices on all 10 records. Dataset and model-output tables were generated locally for both tasks. Online upload requires Zeno API credentials and a target project."
           }
         }
       }
