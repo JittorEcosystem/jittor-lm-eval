@@ -23,10 +23,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
+          "status": "unverified",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "锁定框架已通过完整 CPU evaluator 套件，原版总览 notebook 的 CPU 工作流尚未执行。",
+            "en": "The complete CPU evaluator suite passed on the locked framework. The overview notebook's CPU workflow is untested."
           }
         },
         "cuda": {
@@ -34,8 +34,8 @@
           "run_id": "lm-eval-overview:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "RTX 4090 的记录覆盖 BoolQ、CoLA、MMLU 地理、续写和函数提示五项评测。运行跳过 Colab 结果查看器以及引用未定义 doc / out_doc 的最后一个 process_docs 示例。",
-            "en": "The RTX 4090 run covered BoolQ, CoLA, MMLU geography, continuation and function-prompt evaluation. The run omitted the Colab results viewer and the final process_docs example, which references undefined doc and out_doc names."
+            "zh": "RTX 4090 的记录覆盖 BoolQ、CoLA、MMLU 地理、续写和函数提示五项评测。运行跳过 Colab 结果查看器以及引用未定义 doc / out_doc 的最后一个 process_docs 示例。 另一次同锁定版本的 CUDA 复验完成六条原 CLI 命令，每项使用原限额 10 条，回退 0 次。该复验补齐 process_docs 的示例变量，并从本地读取样本。记录见 [example:lm-eval-overview:cuda](../support/results.json)。",
+            "en": "The RTX 4090 run covered BoolQ, CoLA, MMLU geography, continuation and function-prompt evaluation. The run omitted the Colab results viewer and the final process_docs example, which references undefined doc and out_doc names. A separate CUDA run on the same lock completed all six original CLI commands with the original limit of ten each and zero backend fallbacks. It supplied the missing process_docs example variables and read the samples locally. [Run example:lm-eval-overview:cuda](../support/results.json)"
           }
         },
         "rocm": {
@@ -66,15 +66,18 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "锁定框架下的原版 CPU 示例完成 9,501 个请求的分词，首次评分因返回张量缺少 logits 停止。原生 PyTorch 完成全部 2,376 道 ARC-Easy 题。",
+            "en": "On the locked CPU framework, the stock example tokenized 9,501 requests and stopped on the first scoring call because the returned tensor lacked logits. Native PyTorch evaluated all 2,376 ARC-Easy questions."
           }
         },
         "cuda": {
           "status": "bounded_pass",
-          "run_id": "transformer-lens:cuda",
+          "run_id": "example:transformer-lens:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/transformer-lens.py"
+          "scope": {
+            "zh": "单张 RTX 4090 执行未修改的上游 TransformerLens 示例。Pythia-70m 完成 ARC-Easy 测试集全部 2,376 道题及 9,501 次候选答案评分。模型设备为 CUDA，准确率 38.97%，后端回退 0 次。",
+            "en": "The unchanged upstream TransformerLens example ran Pythia-70m on one RTX 4090 and completed the full ARC-Easy test split. It evaluated 2,376 questions and 9,501 candidate answers. The model device was CUDA with 38.97% accuracy and zero backend fallback attempts."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -101,17 +104,19 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
+          "status": "unverified",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "原版 W&B notebook 的 CPU 工作流尚未执行，CPU evaluator 套件已单独通过。",
+            "en": "The W&B notebook's CPU workflow is untested. The CPU evaluator suite passed separately."
           }
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:visualize-wandb:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "RTX 4090 实测（WANDB_MODE=offline）：CLI 单元 exit 0（phi-2 trust_remote_code，hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6，limit 10，wandb 离线记录）。但最后一个单元把逗号串直接传给 Python API：`lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`，lm_eval 0.4.13 只接受任务名列表，报 KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name；逗号拆分只在 CLI 层。因此笔记本在本 pin 上无法不改动地跑完（笔记本与 API 版本漂移），未计为已验证。",
-            "en": "Measured on an RTX 4090 (WANDB_MODE=offline): the CLI cell exits 0 (phi-2 trust_remote_code, hellaswag acc 0.4 / mmlu_abstract_algebra acc 0.6, limit 10, logged to W&B offline). The final cell passes a comma string to the Python API, `lm_eval.simple_evaluate(tasks=\"hellaswag,mmlu_abstract_algebra\")`; lm_eval 0.4.13 accepts only a task-name list and raises KeyError: Spec 'hellaswag,mmlu_abstract_algebra' is not a registered task/group/tag name. Comma splitting exists only in the CLI, so the notebook cannot finish unmodified at this pin (notebook/API version drift); it is not counted as verified."
+            "zh": "原 Phi-2 notebook 在固定 Jittor 版本、RTX 4090 上完成 CLI 小样本和 Python 全量评估。使用当前 API 的任务列表与 init_args，W&B 离线运行。Python 结果完整保存 HellaSwag 10,042 条、MMLU abstract algebra 100 条，准确率分别 55.85% 和 31.0%。W&B 表保留 HellaSwag 10,000 行，完整样本另存，回退 0 次。",
+            "en": "The Phi-2 notebook completed the CLI sample and the full Python evaluation on the pinned Jittor version and an RTX 4090. It used the current task-list and init_args API with offline W&B. All 10,042 HellaSwag and 100 MMLU abstract algebra samples were saved, with 55.85% and 31.0% accuracy. The W&B HellaSwag table contains 10,000 rows and the complete sample data is stored separately. Backend fallback was zero."
           }
         },
         "rocm": {
@@ -142,15 +147,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "示例任务尚未运行；evaluator 的 golden 对比暴露了 Jittor 侧模型数值差异（同 CPU/prompt 下 logprob −6.13 对 native torch −4.77），已在验证页登记为 finding",
-            "en": "the example tasks have not been run; the evaluator golden comparison exposes a Jittor-side model-numeric difference (logprob -6.13 vs native torch -4.77 on the same CPU prompt), recorded as a finding on the validation page"
+            "zh": "原版 notebook 需要有权访问 Zeno 项目的凭据才能执行上传和读取结果。",
+            "en": "The stock notebook requires credentials for a Zeno project to upload and read results."
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：示例设置 ZENO_API_KEY 并调用 scripts/zeno_visualize.py 上传结果，需要 Zeno 云服务凭据；本环境没有，未执行。",
-            "en": "Measured on an RTX 4090: the example sets ZENO_API_KEY and calls scripts/zeno_visualize.py to upload results to the Zeno cloud; no credentials exist here, so it was not run."
+            "zh": "锁定框架 f0e862552 在单张 RTX 4090 上用官方 GPT-Neo-2.7B、BF16 和批大小 2 完成 HellaSwag、WikiText 各 10 条原版样本，CUDA 回退 0 次。原生对照使用同一批大小及样本。两侧 HellaSwag 准确率均为 0.4，长度归一化准确率分别为 0.4 和 0.3，WikiText 词困惑度分别为 14.598 和 14.729。批大小 8 在锁定框架上显存不足。Jittor 10ba0dd82 以批大小 8 完成，两侧 HellaSwag 的准确率和长度归一化准确率分别同为 0.4 和 0.3，词困惑度分别为 14.731 和 14.729。原版导出器找不到新布局下的结果目录，并误读多选题选项。导出器候选通过 3 项离线回归。用原版 CLI 从嵌套相对路径读取真实的 HellaSwag 和 WikiText 产物，分别生成 10 条数据及系统记录，两侧 ID 逐条对应，全部 HellaSwag 答案选项正确。云端上传仍需 Zeno 凭据。作业 195981、195982、195995、196015、196019。 [验证记录](https://github.com/JittorEcosystem/jittor-lm-eval/pull/22#issuecomment-7050548270)",
+            "en": "Locked framework f0e862552 evaluated 10 stock samples each for HellaSwag and WikiText on one RTX 4090 with official GPT-Neo-2.7B weights, BF16, batch size 2, and zero CUDA fallback attempts. The native control used the same batch size and samples. Both measured HellaSwag accuracy of 0.4. Length-normalized accuracy was 0.4 on Jittor and 0.3 on native PyTorch, and WikiText word perplexity was 14.598 and 14.729 respectively. Batch size 8 exceeded GPU memory on the lock. Jittor 10ba0dd82 completed batch size 8. Both runtimes measured HellaSwag accuracy 0.4 and length-normalized accuracy 0.3. Word perplexity was 14.731 on Jittor and 14.729 on native PyTorch. The stock exporter missed the nested result directory and misread multiple-choice options. The exporter candidate passed three offline regressions. The stock CLI read the real HellaSwag and WikiText artifacts from a relative nested path and assembled ten dataset and system rows for each task, with matching IDs and all HellaSwag choices present. Cloud upload requires Zeno credentials. Jobs 195981, 195982, 195995, 196015, and 196019. [Validation record](https://github.com/JittorEcosystem/jittor-lm-eval/pull/22#issuecomment-7050548270)"
           }
         },
         "rocm": {
