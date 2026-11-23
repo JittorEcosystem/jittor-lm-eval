@@ -5,7 +5,52 @@
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {},
+  "official_runs": {
+    "lm-eval-overview:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/lm-eval-overview.ipynb",
+      "suites": {
+        "examples/lm-eval-overview.ipynb": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "run_notebook.py",
+        "upstream/lm-eval/examples/lm-eval-overview.ipynb"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "lm-eval-overview.ipynb::cell-0",
+        "lm-eval-overview.ipynb::cell-1",
+        "lm-eval-overview.ipynb::cell-2",
+        "lm-eval-overview.ipynb::cell-3",
+        "lm-eval-overview.ipynb::cell-4",
+        "lm-eval-overview.ipynb::cell-5",
+        "lm-eval-overview.ipynb::cell-6",
+        "lm-eval-overview.ipynb::cell-7",
+        "lm-eval-overview.ipynb::cell-8",
+        "lm-eval-overview.ipynb::cell-9"
+      ],
+      "upstream_commit": "d6de81643928d653435c431bae19945d41d32520",
+      "upstream_version": "v0.4.13",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "lm_eval": "0.4.13",
+        "transformers": "5.5.3",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T12:36:24.517777+00:00",
+      "collected": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "10 code cells ran to exit 0 (boolq, cola, MMLU, MMLU continuation and function-prompt demos, all on EleutherAI/pythia-2.8b, limit 10, GPU); skipped cells: the Colab-only viewer cell, and the final process_docs cell whose notebook-generated utils_process_docs.py references undefined names doc/out_doc (upstream typo at this pin, reproduced with lm_eval 0.4.13 + datasets 4.4.1). The glue/cola config was served from the local datasets cache because the legacy `glue` dataset id no longer resolves on the Hub mirror."
+    }
+  },
   "suites": {
     "registry:cuda": {
       "schema_version": 1,
