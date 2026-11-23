@@ -89,6 +89,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 原版 notebook 需要有权访问 Zeno 项目的凭据才能执行上传和读取结果。 |
-| NVIDIA / CUDA | 阻塞 | 锁定框架 f0e862552 在单张 RTX 4090 上用官方 GPT-Neo-2.7B、BF16 和批大小 2 完成 HellaSwag、WikiText 各 10 条原版样本，CUDA 回退 0 次。原生对照使用同一批大小及样本。两侧 HellaSwag 准确率均为 0.4，长度归一化准确率分别为 0.4 和 0.3，WikiText 词困惑度分别为 14.598 和 14.729。批大小 8 在锁定框架上显存不足。Jittor 10ba0dd82 以批大小 8 完成，两侧 HellaSwag 的准确率和长度归一化准确率分别同为 0.4 和 0.3，词困惑度分别为 14.731 和 14.729。原版导出器找不到新布局下的结果目录，并误读多选题选项。本地候选在真实产物上修正了两处问题，云端上传仍需 Zeno 凭据。作业 195981、195982、195995、196015、196019。 [验证记录](https://github.com/JittorEcosystem/jittor-lm-eval/pull/22#issuecomment-7050548270) |
+| NVIDIA / CUDA | 阻塞 | 锁定框架 f0e862552 在单张 RTX 4090 上用官方 GPT-Neo-2.7B、BF16 和批大小 2 完成 HellaSwag、WikiText 各 10 条原版样本，CUDA 回退 0 次。原生对照使用同一批大小及样本。两侧 HellaSwag 准确率均为 0.4，长度归一化准确率分别为 0.4 和 0.3，WikiText 词困惑度分别为 14.598 和 14.729。批大小 8 在锁定框架上显存不足。Jittor 10ba0dd82 以批大小 8 完成，两侧 HellaSwag 的准确率和长度归一化准确率分别同为 0.4 和 0.3，词困惑度分别为 14.731 和 14.729。原版导出器找不到新布局下的结果目录，并误读多选题选项。导出器候选通过 3 项离线回归。用原版 CLI 从嵌套相对路径读取真实的 HellaSwag 和 WikiText 产物，分别生成 10 条数据及系统记录，两侧 ID 逐条对应，全部 HellaSwag 答案选项正确。云端上传仍需 Zeno 凭据。作业 195981、195982、195995、196015、196019。 [验证记录](https://github.com/JittorEcosystem/jittor-lm-eval/pull/22#issuecomment-7050548270) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：notebook 需要 Zeno 账号与在线项目（zeno_client 上传/读取），本机无此凭据。 |
